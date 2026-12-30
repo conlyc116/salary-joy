@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>被老闆罵時的情緒價值</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#1b1f1d;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.phone{position:relative;width:390px;height:844px;max-width:100vw;max-height:100vh;background:#f3f5f4;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #000,0 20px 60px rgba(0,0,0,.6)}
+@media (max-width:430px){.phone{width:100vw;height:100vh;border-radius:0;box-shadow:none}}
+.status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:15px;font-weight:600;color:#fff;position:relative;z-index:5}
+.hero{background:linear-gradient(160deg,#0d7a5f 0%,#0a5c48 60%,#08473a 100%);color:#fff;padding:0 22px 80px;margin-top:-44px;padding-top:56px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.bank{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
+.logo{width:28px;height:28px;border-radius:50%;background:#fff;color:#0d7a5f;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.hello{font-size:14px;opacity:.85;margin-bottom:6px}
+.label{font-size:14px;opacity:.85;display:flex;align-items:center;gap:6px}
+.amount{font-size:44px;font-weight:700;letter-spacing:.5px;margin-top:6px;font-variant-numeric:tabular-nums;transition:transform .08s}
+.amount.bump{transform:scale(1.03)}
+.amount small{font-size:18px;font-weight:500;margin-right:6px;opacity:.9}
+.sub{font-size:12px;opacity:.75;margin-top:6px}
+.card{background:#fff;margin:-56px 16px 14px;border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.08);position:relative}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:8px}
+.q .ic{width:44px;height:44px;margin:0 auto 6px;border-radius:14px;background:#e8f4f0;color:#0d7a5f;display:flex;align-items:center;justify-content:center;font-size:20px}
+.q span{font-size:12px;color:#333}
+.section{margin:0 16px 12px;background:#fff;border-radius:18px;padding:6px 16px}
+.section h3{font-size:14px;color:#666;font-weight:600;padding:10px 0 4px}
+.acct{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid #f0f0f0}
+.acct:first-of-type{border-top:none}
+.acct .n{font-size:15px;color:#222}
+.acct .no{font-size:12px;color:#999;margin-top:2px}
+.acct .v{font-size:16px;font-weight:600;color:#0d7a5f;font-variant-numeric:tabular-nums}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:78px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding-top:10px;font-size:11px;color:#999}
+.tabbar div{text-align:center}.tabbar .on{color:#0d7a5f;font-weight:600}
+.tabbar i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
+.notifs{position:absolute;top:50px;left:10px;right:10px;z-index:20;pointer-events:none}
+.n-item{background:rgba(250,250,250,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:18px;padding:11px 13px;display:flex;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);margin-bottom:8px;animation:drop .35s cubic-bezier(.2,.9,.3,1.2);transition:opacity .4s,transform .4s}
+.n-item.out{opacity:0;transform:translateY(-20px) scale(.96)}
+@keyframes drop{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+.line{width:38px;height:38px;border-radius:10px;background:#06c755;color:#fff;font-weight:900;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.n-body{flex:1;min-width:0}
+.n-head{display:flex;justify-content:space-between;font-size:12px;color:#888}
+.n-title{font-size:14px;font-weight:700;color:#111;margin-top:1px}
+.n-text{font-size:13px;color:#333;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{position:absolute;bottom:84px;left:0;right:0;text-align:center;font-size:10px;color:#aaa}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span id="clock">9:41</span><span>5G ▮▮▮ 🔋</span></div>
+  <div class="notifs" id="notifs"></div>
+  <div class="hero">
+    <div class="top">
+      <div class="bank"><div class="logo">心</div>中國心託銀行</div>
+      <div>🔔 &nbsp;☰</div>
+    </div>
+    <div class="hello">Bruce，您好 👋</div>
+    <div class="label">總資產（新臺幣） 👁</div>
+    <div class="amount" id="amount"><small>NT$</small><span id="num">0</span></div>
+    <div class="sub">今日老闆罵你幾句，薪水就幫你補幾塊</div>
+  </div>
+  <div class="card">
+    <div class="quick">
+      <div class="q"><div class="ic">⇄</div><span>轉帳</span></div>
+      <div class="q"><div class="ic">▦</div><span>掃碼付</span></div>
+      <div class="q"><div class="ic">$</div><span>繳費</span></div>
+      <div class="q"><div class="ic">★</div><span>我的優惠</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>存款帳戶</h3>
+    <div class="acct"><div><div class="n">薪轉活儲帳戶</div><div class="no">****-****-0425</div></div><div class="v" id="a1">NT$0</div></div>
+    <div class="acct"><div><div class="n">情緒補償定存</div><div class="no">****-****-0888</div></div><div class="v" id="a2">NT$0</div></div>
+    <div class="acct"><div><div class="n">忍耐外幣帳戶</div><div class="no">****-****-1314</div></div><div class="v" id="a3">NT$0</div></div>
+  </div>
+  <div class="tag">本畫面為情緒價值模擬器，非任何銀行之真實介面</div>
+  <div class="tabbar">
+    <div class="on"><i>⌂</i>首頁</div><div><i>▤</i>帳戶</div><div><i>⇄</i>轉帳</div><div><i>◎</i>理財</div><div><i>⋯</i>更多</div>
+  </div>
+</div>
+<script>
+const fmt=n=>n.toLocaleString('en-US');
+let total=0;
+const num=document.getElementById('num'),amt=document.getElementById('amount');
+const a1=document.getElementById('a1'),a2=document.getElementById('a2'),a3=document.getElementById('a3');
+const box=document.getElementById('notifs');
+const msgs=['薪資已入帳','加班費已入帳','忍耐獎金已入帳','情緒補償金已入帳','薪資已入帳','老闆罵人罰款已入帳'];
+let pending=0,mi=0;
+function tick(){
+  total+=1;pending+=1;
+  num.textContent=fmt(total);
+  a1.textContent='NT$'+fmt(Math.round(total*.7));
+  a2.textContent='NT$'+fmt(Math.round(total*.2));
+  a3.textContent='NT$'+fmt(total-Math.round(total*.7)-Math.round(total*.2));
+  amt.classList.add('bump');setTimeout(()=>amt.classList.remove('bump'),40);
+}
+function notify(){
+  if(!pending)return;
+  const now=new Date(),t=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+  const el=document.createElement('div');el.className='n-item';
+  el.innerHTML=`<div class="line">LINE</div><div class="n-body"><div class="n-head"><span>LINE · 中國心託銀行</span><span>現在</span></div><div class="n-title">${msgs[mi++%msgs.length]}</div><div class="n-text">您的帳戶於 ${t} 存入 NT$${fmt(pending)}，目前總資產 NT$${fmt(total)}</div></div>`;
+  pending=0;
+  box.prepend(el);
+  const items=box.querySelectorAll('.n-item');
+  items.forEach((it,i)=>{if(i>=1&&!it.classList.contains('out')){it.classList.add('out');setTimeout(()=>it.remove(),400)}});
+}
+function clock(){const d=new Date();document.getElementById('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')}
+clock();setInterval(clock,10000);
+setInterval(tick,40);
+setTimeout(()=>{notify();setInterval(notify,900)},400);
+</script>
+</body>
+</html>
